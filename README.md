@@ -30,7 +30,7 @@ A sticky bar at the top jumps to each view. Every view has a link anchor, e.g. `
 - Percentages and days waiting are always calculated. Any extra number typed into `data.json` is ignored.
 - A team member's task and status come from the items they own. Only the update text is typed.
 - Test totals, conversion rate and daily changes are calculated. Executed can never exceed written, nor passed exceed executed.
-- Until `meta.reviewed_by` is filled in, a yellow "Not yet reviewed" banner shows at the top.
+- A green "Numbers checked" line shows at the top once `meta.reviewed_by` is filled in. Until then no review banner is shown.
 
 ## Daily update (Shiva, by 6 pm IST)
 

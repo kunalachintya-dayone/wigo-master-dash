@@ -170,9 +170,7 @@ function renderBanner(meta) {
   if (meta && meta.reviewed_by) {
     return `<div class="banner ok">Numbers checked against the register by <b>${esc(meta.reviewed_by)}</b>${meta.reviewed_on ? ` on ${esc(fmtDate(meta.reviewed_on))}` : ''}.</div>`;
   }
-  return `<div class="banner warn"><span>⚠</span><span><b>Not yet reviewed.</b> Numbers come from the follow-ups register${
-    meta && meta.register_as_of ? ` as of ${esc(fmtDate(meta.register_as_of))}` : ''
-  } and have not been checked by Kim yet.</span></div>`;
+  return '';
 }
 
 /* ---------- 0. Combined ---------- */
