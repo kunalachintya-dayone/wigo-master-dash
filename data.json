@@ -26,14 +26,14 @@
     "units": [
       {
         "id": "WF 01",
-        "title": "WF 01 Onboarding (Buy + Rent)",
+        "title": "WF 01 Onboarding",
         "kind": "workflow",
         "status": "built",
         "status_text": "23 of 23 screens real",
         "done": 23,
         "total": 23,
-        "evidence": "https://github.com/Shivadevdayone/WIGOAPP/blob/4484c6f6841b2482177cd9970e1878bc648d3514/README.md",
-        "updated_on": "2026-11-20"
+        "evidence": "https://github.com/Shivadevdayone/WIGOAPP/blob/214dde87b2417e13376da0fb5db2cf2e8bca349e/README.md",
+        "updated_on": "2026-12-01"
       },
       {
         "id": "WF 02",
@@ -43,70 +43,206 @@
         "status_text": "31 of 31 screens real",
         "done": 31,
         "total": 31,
-        "evidence": "https://github.com/Shivadevdayone/WIGOAPP/blob/4484c6f6841b2482177cd9970e1878bc648d3514/README.md",
-        "updated_on": "2026-11-20"
+        "evidence": "https://github.com/Shivadevdayone/WIGOAPP/blob/214dde87b2417e13376da0fb5db2cf2e8bca349e/README.md",
+        "updated_on": "2026-12-01"
       },
       {
-        "id": "A1",
-        "title": "OTP",
-        "kind": "adapter",
+        "id": "S1",
+        "title": "Wallet Top-Up",
+        "kind": "payment",
+        "status": "built",
+        "status_text": "Complete",
+        "evidence": "https://github.com/Shivadevdayone/WIGOAPP/blob/214dde87b2417e13376da0fb5db2cf2e8bca349e/README.md",
+        "updated_on": "2026-12-01"
+      },
+      {
+        "id": "S3",
+        "title": "Down Payment / Purchase",
+        "kind": "payment",
+        "status": "built",
+        "status_text": "Complete",
+        "detail": "Post-disbursement installment/arrears events — N1CO said these aren't in the current contract yet",
+        "evidence": "https://github.com/Shivadevdayone/WIGOAPP/blob/214dde87b2417e13376da0fb5db2cf2e8bca349e/README.md",
+        "updated_on": "2026-12-01"
+      },
+      {
+        "id": "S4",
+        "title": "Rental Deposit",
+        "kind": "payment",
         "status": "in_progress",
-        "status_text": "Conditionally real",
-        "evidence": "https://github.com/Shivadevdayone/WIGOAPP/blob/4484c6f6841b2482177cd9970e1878bc648d3514/README.md",
-        "updated_on": "2026-11-20"
+        "status_text": "Logic correct, adapter wiring not yet promoted (still on the internal fake-only port)",
+        "detail": "Real-adapter wiring (a scoping decision, not blocked by N1CO); refund-settlement timing still unconfirmed by N1CO",
+        "evidence": "https://github.com/Shivadevdayone/WIGOAPP/blob/214dde87b2417e13376da0fb5db2cf2e8bca349e/README.md",
+        "updated_on": "2026-12-01"
       },
       {
-        "id": "A2",
-        "title": "Payments — generic checkout",
-        "kind": "adapter",
+        "id": "S5",
+        "title": "Rental Package Price",
+        "kind": "payment",
+        "status": "built",
+        "status_text": "Complete",
+        "evidence": "https://github.com/Shivadevdayone/WIGOAPP/blob/214dde87b2417e13376da0fb5db2cf2e8bca349e/README.md",
+        "updated_on": "2026-12-01"
+      },
+      {
+        "id": "S6",
+        "title": "Monthly Loan Installment",
+        "kind": "payment",
+        "status": "built",
+        "status_text": "Complete, by design",
+        "detail": "Post-disbursement lending events (same dependency as #3)",
+        "evidence": "https://github.com/Shivadevdayone/WIGOAPP/blob/214dde87b2417e13376da0fb5db2cf2e8bca349e/README.md",
+        "updated_on": "2026-12-01"
+      },
+      {
+        "id": "S7",
+        "title": "Network Access Fee",
+        "kind": "payment",
+        "status": "built",
+        "status_text": "Complete",
+        "evidence": "https://github.com/Shivadevdayone/WIGOAPP/blob/214dde87b2417e13376da0fb5db2cf2e8bca349e/README.md",
+        "updated_on": "2026-12-01"
+      },
+      {
+        "id": "S8",
+        "title": "Wallet Withdrawal",
+        "kind": "payment",
         "status": "in_progress",
-        "status_text": "Still fake, by design",
-        "evidence": "https://github.com/Shivadevdayone/WIGOAPP/blob/4484c6f6841b2482177cd9970e1878bc648d3514/README.md",
-        "updated_on": "2026-11-20"
+        "status_text": "WIGO-side scope only — real payout processor still needed",
+        "detail": "A real payout processor is WIGO's own build item, not something N1CO can provide",
+        "evidence": "https://github.com/Shivadevdayone/WIGOAPP/blob/214dde87b2417e13376da0fb5db2cf2e8bca349e/README.md",
+        "updated_on": "2026-12-01"
       },
       {
-        "id": "A3",
-        "title": "Payments — financing",
-        "kind": "adapter",
+        "id": "C1",
+        "title": "Saved card management (add/list/set-default/remove)",
+        "kind": "capability",
         "status": "built",
         "status_text": "Real",
-        "evidence": "https://github.com/Shivadevdayone/WIGOAPP/blob/4484c6f6841b2482177cd9970e1878bc648d3514/README.md",
-        "updated_on": "2026-11-20"
+        "detail": "payment-methods module, add-card.tsx, payment-methods.tsx",
+        "evidence": "https://github.com/Shivadevdayone/WIGOAPP/blob/214dde87b2417e13376da0fb5db2cf2e8bca349e/README.md",
+        "updated_on": "2026-12-01"
       },
       {
-        "id": "A4",
-        "title": "Document storage",
-        "kind": "adapter",
+        "id": "C2",
+        "title": "3D Secure",
+        "kind": "capability",
+        "status": "built",
+        "status_text": "Real",
+        "detail": "N1CO's own 3DS URL mounted in an in-app WebView (n1co-three-ds-modal.tsx); never a custom-built 3DS UI",
+        "evidence": "https://github.com/Shivadevdayone/WIGOAPP/blob/214dde87b2417e13376da0fb5db2cf2e8bca349e/README.md",
+        "updated_on": "2026-12-01"
+      },
+      {
+        "id": "C3",
+        "title": "Payment status / retry / reconciliation",
+        "kind": "capability",
+        "status": "built",
+        "status_text": "Real",
+        "detail": "Webhook-driven reconciliation (n1co-webhook.service.ts) plus abandoned-session recovery, shared across Scenarios 1/5/7",
+        "evidence": "https://github.com/Shivadevdayone/WIGOAPP/blob/214dde87b2417e13376da0fb5db2cf2e8bca349e/README.md",
+        "updated_on": "2026-12-01"
+      },
+      {
+        "id": "C4",
+        "title": "Idempotency",
+        "kind": "capability",
+        "status": "built",
+        "status_text": "Real",
+        "detail": "Deterministic per-attempt keys, DB-level unique constraints, amount-mismatch-on-retry guards",
+        "evidence": "https://github.com/Shivadevdayone/WIGOAPP/blob/214dde87b2417e13376da0fb5db2cf2e8bca349e/README.md",
+        "updated_on": "2026-12-01"
+      },
+      {
+        "id": "C5",
+        "title": "Renew/extend/held-over/Rent-to-Own buyout",
+        "kind": "capability",
+        "status": "in_progress",
+        "status_text": "Logic real, adapter still fake-only",
+        "detail": "rental-terms.service.ts — real, tested logic, not yet wired to the real N1CO adapter the way Scenario 5 was",
+        "evidence": "https://github.com/Shivadevdayone/WIGOAPP/blob/214dde87b2417e13376da0fb5db2cf2e8bca349e/README.md",
+        "updated_on": "2026-12-01"
+      },
+      {
+        "id": "C6",
+        "title": "Damage-to-deposit monetary deduction",
+        "kind": "capability",
         "status": "not_started",
-        "status_text": "Still fake",
-        "evidence": "https://github.com/Shivadevdayone/WIGOAPP/blob/4484c6f6841b2482177cd9970e1878bc648d3514/README.md",
-        "updated_on": "2026-11-20"
+        "status_text": "Not implemented",
+        "detail": "Only the damage *report* flow exists (report-damage.tsx and related); no code deducts a damage amount or issues a new charge for it",
+        "evidence": "https://github.com/Shivadevdayone/WIGOAPP/blob/214dde87b2417e13376da0fb5db2cf2e8bca349e/README.md",
+        "updated_on": "2026-12-01"
       },
       {
-        "id": "A5",
-        "title": "Notifications — push & email",
-        "kind": "adapter",
+        "id": "H1",
+        "title": "Battery-swap cabinet TCP protocol",
+        "kind": "hardware",
+        "status": "built",
+        "status_text": "Real implementation",
+        "detail": "cabinet-gateway.service.ts — a real Node.js TCP server (net.createServer), handling login, heartbeat, attribute-report and alarm-report messages per HEXUP's own TCP Interface Specification (V3.4/V3.7)",
+        "evidence": "https://github.com/Shivadevdayone/WIGOAPP/blob/214dde87b2417e13376da0fb5db2cf2e8bca349e/README.md",
+        "updated_on": "2026-12-01"
+      },
+      {
+        "id": "H2",
+        "title": "Device signal dictionary",
+        "kind": "hardware",
         "status": "built",
         "status_text": "Real",
-        "evidence": "https://github.com/Shivadevdayone/WIGOAPP/blob/4484c6f6841b2482177cd9970e1878bc648d3514/README.md",
-        "updated_on": "2026-11-20"
+        "detail": "hexup-signal-dictionary.ts — 186 real entries transcribed directly from HEXUP's Device Signal Dictionary V1.9, used for display-time decoding only; raw signal ids are stored unmodified in the database",
+        "evidence": "https://github.com/Shivadevdayone/WIGOAPP/blob/214dde87b2417e13376da0fb5db2cf2e8bca349e/README.md",
+        "updated_on": "2026-12-01"
       },
       {
-        "id": "A6",
-        "title": "Notifications — WhatsApp/SMS",
-        "kind": "adapter",
-        "status": "blocked",
-        "status_text": "Still fake",
-        "evidence": "https://github.com/Shivadevdayone/WIGOAPP/blob/4484c6f6841b2482177cd9970e1878bc648d3514/README.md",
-        "updated_on": "2026-11-20"
+        "id": "H3",
+        "title": "Vehicle BMS telemetry",
+        "kind": "hardware",
+        "status": "built",
+        "status_text": "Real, separate integration",
+        "detail": "hexup-bms-client.ts — a token-authenticated HTTP client against HEXUP's own BMS Open API, distinct from the cabinet TCP protocol",
+        "evidence": "https://github.com/Shivadevdayone/WIGOAPP/blob/214dde87b2417e13376da0fb5db2cf2e8bca349e/README.md",
+        "updated_on": "2026-12-01"
+      },
+      {
+        "id": "H4",
+        "title": "Backend integration (swap flow, battery returns)",
+        "kind": "hardware",
+        "status": "built",
+        "status_text": "Real",
+        "detail": "swaps and battery-returns modules",
+        "evidence": "https://github.com/Shivadevdayone/WIGOAPP/blob/214dde87b2417e13376da0fb5db2cf2e8bca349e/README.md",
+        "updated_on": "2026-12-01"
+      },
+      {
+        "id": "H5",
+        "title": "Automated test coverage",
+        "kind": "hardware",
+        "status": "not_started",
+        "status_text": "None found for the cabinet/HEXUP modules specifically",
+        "detail": "No *.spec.ts file exists for cabinet-gateway or adapters/hexup-bms; swaps.service.spec.ts exists but tests WIGO's own business logic, not the real TCP protocol handling",
+        "evidence": "https://github.com/Shivadevdayone/WIGOAPP/blob/214dde87b2417e13376da0fb5db2cf2e8bca349e/README.md",
+        "updated_on": "2026-12-01"
+      },
+      {
+        "id": "H6",
+        "title": "Physical hardware testing",
+        "kind": "hardware",
+        "status": "not_started",
+        "status_text": "Not performed",
+        "detail": "The cabinet has been kept switched off for security reasons and has not completed on-site hardware testing",
+        "evidence": "https://github.com/Shivadevdayone/WIGOAPP/blob/214dde87b2417e13376da0fb5db2cf2e8bca349e/README.md",
+        "updated_on": "2026-12-01"
       }
     ],
     "open": [
-      "Real card processing for the generic checkout flows",
-      "Cloud document storage",
-      "WhatsApp/SMS notification channel",
-      "Deposit hold-vs-refund design gap",
-      "Live-environment verification"
+      "Chase N1CO for the Card Capture credentials and the Lending test identity",
+      "Run real sandbox validation for Scenarios 1/3/5/7 once those credentials arrive, including a live 3DS round-trip",
+      "Run the first real N1CO Lending session-creation test once a test identity is provided",
+      "Commit and device-test the 5 onboarding/navigation fixes from Section 0",
+      "Schedule on-site HEXUP cabinet hardware testing",
+      "Complete Expo Go / physical-device review of the SDK 58 build",
+      "Decide when to merge release/2026-11-staging and chore/expo-sdk-58 into main",
+      "Resolve N1CO's four open items and WIGO's own Decisions-Needed document before treating rental-payment edge cases (deposit hold, damage ded…"
     ]
   },
   "milestones": [
