@@ -174,3 +174,89 @@ test('commits from every branch merge newest first, shared history stays on main
   assert.deepEqual(merged.map((m) => [m.sha, m.branch]), [['b1', 'feature/x'], ['a1', 'main'], ['a0', 'main']]);
   assert.equal(recentCommits(merged)[0].branch, 'feature/x');
 });
+
+const README_DEC = `# WIGO Rider App — Full Build Status
+
+## Section 2 — WF 01 Onboarding (unchanged)
+
+### Buy onboarding — 15 / 15 screens, fully real
+All 15 screens real.
+
+### Rent onboarding — 8 / 8 screens, fully real
+
+---
+
+## Section 3 — WF 02 Daily App (unchanged, now with real payment backing)
+
+All 31 screens remain real.
+
+## Section 5 — N1CO payment integration: all eight scenarios
+
+| # | Scenario | N1CO's stated position | WIGO implementation | Status | Outstanding dependency |
+|---|---|---|---|---|---|
+| 1 | Wallet Top-Up | Supported | Real adapter | **Complete** | None |
+| 2 | Cash Top-Up | Not available | No claim | **Correctly unsupported, not a WIGO gap** | None |
+| 4 | Rental Deposit | Full refund only | Refund pattern | **Logic correct, adapter wiring not yet promoted** | Real-adapter wiring |
+
+## Section 6 — New payment infrastructure
+
+| Capability | Status | Where |
+|---|---|---|
+| Wallet top-up | Real (Scenario 1) | \`top-up.tsx\` |
+| Rental deposit charge/refund | **Logic real, adapter still fake-only** | see Section 5, Scenario 4 |
+| Renew/extend buyout | **Logic real, adapter still fake-only** | not yet wired the way Scenario 5 was |
+| Damage-to-deposit deduction | **Not implemented** | Only the report flow exists |
+
+## Section 7 — HEXUP hardware integration
+
+| Capability | Status | Evidence |
+|---|---|---|
+| Battery-swap cabinet TCP protocol | **Real implementation** | \`cabinet-gateway.service.ts\` |
+| Physical hardware testing | **Not performed** | Cabinet kept off |
+
+## Section 10 — Testing status
+
+| Test type | Status | What it actually proves |
+|---|---|---|
+| Mobile UI testing | **Not performed** | — |
+
+## Section 11 — Current status and next steps
+
+**Recommended next steps:**
+1. ~~Deploy to AWS staging~~ — **done, 30 Nov.**
+2. Chase N1CO for the Card Capture credentials — see Section 12.
+3. Schedule on-site HEXUP cabinet hardware testing.
+
+---
+`;
+
+test('the December README layout is read: workflow sections, scenario and capability tables, next steps', async () => {
+  const { parseReadme, capabilityStatus } = await import('../lib/app.js');
+  const { units, open } = parseReadme(README_DEC);
+  assert.deepEqual(units.map((u) => [u.id, u.kind, u.status]), [
+    ['WF 01', 'workflow', 'built'],
+    ['WF 02', 'workflow', 'built'],
+    ['S1', 'payment', 'built'],
+    ['S4', 'payment', 'in_progress'],
+    ['C1', 'capability', 'in_progress'],
+    ['C2', 'capability', 'not_started'],
+    ['H1', 'hardware', 'built'],
+    ['H2', 'hardware', 'not_started'],
+  ]);
+  assert.equal(units[0].title, 'WF 01 Onboarding');
+  assert.equal(units[0].status_text, '23 of 23 screens real');
+  assert.equal(units[1].total, 31);
+  assert.equal(units[4].title, 'Renew/extend buyout');
+  assert.deepEqual(open, ['Chase N1CO for the Card Capture credentials', 'Schedule on-site HEXUP cabinet hardware testing']);
+  assert.equal(capabilityStatus('Correctly unsupported, not a WIGO gap'), null);
+  assert.equal(capabilityStatus('Complete, by design'), 'built');
+  assert.equal(capabilityStatus('None found for the cabinet modules'), 'not_started');
+});
+
+test('the November layout still wins when its workflow bullets are present', async () => {
+  const { parseReadme } = await import('../lib/app.js');
+  const { units, open } = parseReadme(README);
+  assert.equal(units.filter((u) => u.kind === 'workflow').length, 2);
+  assert.equal(units.filter((u) => u.kind === 'adapter').length, 5);
+  assert.deepEqual(open, ['Real card processing', 'Cloud document storage']);
+});

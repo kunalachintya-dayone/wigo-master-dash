@@ -203,22 +203,24 @@ function renderCombined(v) {
       ${c.parts.map((p) => stat(`${esc(p.name)} · ${esc(p.title)}`, `${p.pct}%`, `${p.built} of ${p.total} ${esc(p.unit)} built`)).join('')}
     </div>
     <div class="team-grid team-grid-2" style="margin-top:12px">${personCard(c.parts[0], '#progress')}${personCard(c.parts[1], '#shiva')}</div>
-    <div class="chart-note">A workstream is one admin console milestone (Kunal) or one rider app workflow or vendor adapter (Shiva). They differ in size, so read the two percentages side by side, not as equal effort.</div>
+    <div class="chart-note">A workstream is one admin console milestone (Kunal) or one rider app workflow, payment scenario or capability (Shiva). They differ in size, so read the two percentages side by side, not as equal effort.</div>
   </section>`;
 }
 
 /* ---------- 0b. Shiva: rider app ---------- */
 
+const KIND_LABEL = { workflow: 'Workflow', adapter: 'Vendor adapter', payment: 'Payment scenario', capability: 'Payment capability', hardware: 'HEXUP hardware' };
+
 function renderShiva(v) {
   const a = v.app;
   const t = a.totals;
-  const head = sectionHead('shiva', 'Shiva: rider app', 'The WIGO rider app and its backend, read from the WIGOAPP repo: each workflow and vendor adapter, what is still open, and the latest commits.');
+  const head = sectionHead('shiva', 'Shiva: rider app', 'The WIGO rider app and its backend, read from the WIGOAPP repo: each workflow, payment scenario and capability, what is still open, and the latest commits.');
   if (!a.units.length) return `<section id="shiva">${head}<div class="card"><div class="chart-note">No <code>app</code> units in data.json and the live read of WIGOAPP has not loaded.</div></div></section>`;
   const rows = a.units
     .map(
       (u) => `<tr>
       <td data-label="Workstream"><span class="id">${esc(u.id)}</span><span class="title">${esc(u.title)}</span>${u.detail ? `<div class="note">${esc(u.detail)}</div>` : ''}</td>
-      <td data-label="Type" class="inline-label muted">${u.kind === 'workflow' ? 'Workflow' : 'Vendor adapter'}</td>
+      <td data-label="Type" class="inline-label muted">${esc(KIND_LABEL[u.kind] || 'Vendor adapter')}</td>
       <td data-label="Status" class="inline-label">${pill(u)} ${flagPills(u)}${u.status_text ? ` <span class="muted">${esc(u.status_text)}</span>` : ''}</td>
       <td data-label="Evidence" class="inline-label">${evidenceLink(u)}</td>
     </tr>`
