@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { markdownTables, milestoneStatus, parseMilestones, parseFollowups, closingCommits, mergeRegister } from '../lib/register.js';
+import { markdownTables, milestoneStatus, parseMilestones, parseFollowups,
+  externalStatus, closingCommits, mergeRegister } from '../lib/register.js';
 import { validate } from '../lib/compute.js';
 
 const MILESTONES_MD = `
@@ -76,6 +77,15 @@ test('follow-ups parse into ours and external with built read from "Built in"', 
   assert.equal(external[0].holder, "n1co, via the owner's contract");
   assert.equal(external[1].needs, 'A tile provider account and key');
   assert.ok(external.every((x) => x.status === 'blocked'));
+});
+
+test('an outside dependency reads its status from how the register opens its "What we need" cell', () => {
+  assert.equal(externalStatus('**Closed 1 December:** n1co has no agent network.'), 'built');
+  assert.equal(externalStatus('**Answered 1 December; sandbox connected 2 December.** Still open: holds.'), 'in_progress');
+  assert.equal(externalStatus('A provider account and the connection'), 'blocked');
+  const { external } = parseFollowups('| # | Dep | Who | Need | Unblocks | Ready |\n|---|---|---|---|---|---|\n| X12 | ~~Agent cash-code flow~~ | n1co | **Closed 1 December:** none | G32 | Nothing |\n');
+  assert.equal(external[0].title, 'Agent cash-code flow');
+  assert.equal(external[0].status, 'built');
 });
 
 test('closing commits: newest record or close per milestone, progress commits ignored', () => {
