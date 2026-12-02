@@ -186,6 +186,7 @@ test('a built item whose milestone is open links to the newest commit that names
   assert.equal(ic.O25.sha, 'b2');
   assert.equal(ic.O31.sha, 'b2');
   assert.equal(ic.FOO25, undefined);
+  assert.equal(itemCommits([{ sha: 'c3', commit: { message: 'Register: X12 closed' } }]).X12.sha, 'c3');
   const data = { milestones: [], items: [] };
   const live = {
     milestones: [{ id: 'M16', title: 'Sweep', status: 'in_progress', status_text: 'In progress' }],
