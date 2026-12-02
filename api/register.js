@@ -8,7 +8,7 @@
 //
 // The token never reaches the browser. Responses are cached at the edge for 5 minutes.
 
-import { parseMilestones, parseFollowups, closingCommits } from '../lib/register.js';
+import { parseMilestones, parseFollowups, closingCommits, itemCommits } from '../lib/register.js';
 
 const DEFAULT_SOURCE = {
   repo: 'kunalachintya-dayone/wigo-admin',
@@ -64,7 +64,8 @@ export default async function handler(req, res) {
     const [msText, fuText, history] = await Promise.all([
       getFile(src, src.milestones, sha, token),
       getFile(src, src.followups, sha, token),
-      getJson(`https://api.github.com/repos/${src.repo}/commits?sha=${sha}&per_page=100`, token),
+      // Three pages: enough history to reach the commit that built each item of the current milestone.
+      Promise.all([1, 2, 3].map((page) => getJson(`https://api.github.com/repos/${src.repo}/commits?sha=${sha}&per_page=100&page=${page}`, token).catch(() => []))).then((pages) => pages.flat()),
     ]);
     const milestones = parseMilestones(msText);
     const { ours, external } = parseFollowups(fuText);
@@ -85,6 +86,7 @@ export default async function handler(req, res) {
       ours,
       external,
       closing: closingCommits(history),
+      item_commits: itemCommits(history),
     });
   } catch (err) {
     res.setHeader('cache-control', 'no-store');

@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { markdownTables, milestoneStatus, parseMilestones, parseFollowups,
-  externalStatus, closingCommits, mergeRegister } from '../lib/register.js';
+  externalStatus, closingCommits, itemCommits, mergeRegister } from '../lib/register.js';
 import { validate } from '../lib/compute.js';
 
 const MILESTONES_MD = `
@@ -175,4 +175,27 @@ test('merge: built without evidence in data.json does not override the register'
   const base = { ...BASE, items: [{ id: 'O3', title: 'x', type: 'ours', status: 'built', owner: 'Kunal', milestone: 'M6' }] };
   const items = Object.fromEntries(mergeRegister(base, liveFixture()).items.map((i) => [i.id, i]));
   assert.equal(items.O3.status, 'not_started');
+});
+
+test('a built item whose milestone is open links to the newest commit that names it', () => {
+  const commits = [
+    { sha: 'b2', html_url: 'https://github.com/x/y/commit/b2', commit: { message: 'Field app: camera scanning (O25)\n\nAlso mentions O31 as planned.' } },
+    { sha: 'a1', html_url: 'https://github.com/x/y/commit/a1', commit: { message: 'Start O25 groundwork; FOO25 is not an id' } },
+  ];
+  const ic = itemCommits(commits);
+  assert.equal(ic.O25.sha, 'b2');
+  assert.equal(ic.O31.sha, 'b2');
+  assert.equal(ic.FOO25, undefined);
+  const data = { milestones: [], items: [] };
+  const live = {
+    milestones: [{ id: 'M16', title: 'Sweep', status: 'in_progress', status_text: 'In progress' }],
+    ours: [{ id: 'O25', type: 'ours', title: 'Phone app', milestone: 'M16', status: 'built' }, { id: 'O31', type: 'ours', title: 'Refunds', milestone: 'M16', status: 'not_started' }],
+    external: [],
+    closing: {},
+    item_commits: ic,
+  };
+  const out = mergeRegister(data, live);
+  const o25 = out.items.find((i) => i.id === 'O25');
+  assert.equal(o25.evidence, 'https://github.com/x/y/commit/b2');
+  assert.equal(out.items.find((i) => i.id === 'O31').evidence, null);
 });
