@@ -200,3 +200,8 @@ test('a built item whose milestone is open links to the newest commit that names
   assert.equal(o25.evidence, 'https://github.com/x/y/commit/b2');
   assert.equal(out.items.find((i) => i.id === 'O31').evidence, null);
 });
+
+test('an item of ours that waits on someone else reads as blocked', () => {
+  const { ours } = parseFollowups('| # | Work | Gaps | Lands in | Notes |\n|---|---|---|---|---|\n| O29 | Fleet Portal | G59 | Waits on X14 and X8 | design |\n| O30 | Lending | G1 | Built in M16 | x |\n| O9 | Model | G41 | M13 | y |\n');
+  assert.deepEqual(ours.map((o) => o.status), ['blocked', 'built', 'not_started']);
+});
