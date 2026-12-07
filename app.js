@@ -299,7 +299,7 @@ function renderProgress(v) {
       ${stat('<span class="dot" style="background:var(--green)"></span>Built', t.built, `of ${t.ours} open follow-up items (${t.sharePct}%)`)}
       ${stat('<span class="dot" style="background:var(--amber)"></span>In progress', t.inProgress, 'our items being built')}
       ${stat('<span class="dot" style="background:var(--ink)"></span>Still ours', t.stillOurs, t.overdue ? `<span style="color:var(--red-ink);font-weight:600">${t.overdue} overdue</span>` : 'not yet built')}
-      ${stat('<span class="dot" style="background:var(--red)"></span>Blocked on others', t.blockedOnOthers, 'waiting on someone else')}
+      ${stat('<span class="dot" style="background:var(--red)"></span>Blocked on others', t.blockedOnOthers, t.blockedOurs ? `waiting on someone else · ${t.blockedOurs} of ours wait on them` : 'waiting on someone else')}
     </div>
     <div class="card next">${nextHtml}</div>
     <div class="card" style="margin-top:12px">

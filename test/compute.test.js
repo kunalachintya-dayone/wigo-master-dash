@@ -43,7 +43,8 @@ test('share is built divided by all ours items, never typed', () => {
   assert.equal(t.built, 1);
   assert.equal(t.sharePct, 25);
   assert.equal(t.inProgress, 1);
-  assert.equal(t.stillOurs, 3);
+  assert.equal(t.stillOurs, 2);
+  assert.equal(t.blockedOurs, 1);
   assert.equal(t.blockedOnOthers, 1);
 });
 
